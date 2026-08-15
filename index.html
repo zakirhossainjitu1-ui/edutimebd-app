@@ -415,6 +415,20 @@
 
         .btn-delete:hover { background-color: var(--coral); border-color: var(--coral); color: #fff; }
 
+        .btn-edit {
+            display: inline-flex; align-items: center; gap: 6px;
+            background-color: #EBF3FC;
+            color: var(--sky-dark);
+            border: 1px solid #CFE3F6;
+            padding: 7px 12px;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            transition: all 0.15s ease;
+        }
+        .btn-edit:hover { background-color: var(--sky); border-color: var(--sky); color: #fff; }
+
         /* =========================================================
            হাজিরা সেকশন
         ========================================================= */
@@ -683,18 +697,140 @@
         .btn-quick.alt { background: var(--grad-green); }
 
         /* =========================================================
-           রেসপন্সিভ
+           হ্যামবার্গার বাটন ও ড্রয়ার ওভারলে (মোবাইল/অ্যান্ড্রয়েড)
         ========================================================= */
-        @media (max-width: 900px) {
+        .hamburger-btn {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: var(--bg-soft);
+            border: 1px solid var(--border);
+            color: var(--ink);
+            cursor: pointer;
+            flex-shrink: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .hamburger-btn:active { background: var(--border); }
+        .hamburger-btn .icon { width: 21px; height: 21px; }
+
+        .sidebar-close-btn {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            width: 34px; height: 34px;
+            border-radius: 9px;
+            background: rgba(255,255,255,0.08);
+            color: #fff;
+            margin-left: auto;
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .sidebar-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15,21,38,0.55);
+            z-index: 40;
+            opacity: 0;
+            transition: opacity 0.25s ease;
+        }
+        .sidebar-overlay.show { display: block; opacity: 1; }
+
+        /* =========================================================
+           রেসপন্সিভ — ট্যাবলেট
+        ========================================================= */
+        @media (max-width: 1024px) {
             .dash-illustration { display: none; }
         }
-        @media (max-width: 640px) {
-            .sidebar { width: 76px; }
-            .brand-text, .nav-item span, .sidebar-footer span { display: none; }
-            .sidebar-header { justify-content: center; padding: 22px 10px; }
-            .nav-item { justify-content: center; padding: 13px; }
-            .content-area { padding: 18px; }
-            .topbar { padding: 16px 18px; }
+
+        /* =========================================================
+           রেসপন্সিভ — মোবাইল / অ্যান্ড্রয়েড (অফ-ক্যানভাস ড্রয়ার মেনু)
+        ========================================================= */
+        @media (max-width: 768px) {
+            body { height: 100dvh; overflow: hidden; }
+
+            .hamburger-btn { display: flex; }
+            .sidebar-close-btn { display: flex; }
+            .topbar-pill { display: none; }
+
+            .sidebar {
+                position: fixed;
+                top: 0; left: 0; bottom: 0;
+                width: 82%;
+                max-width: 300px;
+                transform: translateX(-100%);
+                transition: transform 0.28s ease;
+                z-index: 50;
+            }
+            .sidebar.open { transform: translateX(0); box-shadow: 12px 0 30px rgba(0,0,0,0.25); }
+
+            .sidebar-header { padding: 18px 18px; }
+            .brand-text .brand-title { font-size: 17px; }
+            .nav-item { padding: 13px 14px; font-size: 15px; }
+
+            .main-content { width: 100%; height: 100dvh; }
+            .content-area { padding: 16px; height: 100%; -webkit-overflow-scrolling: touch; }
+
+            .topbar { padding: 12px 14px; gap: 10px; }
+            .topbar-left { gap: 10px; }
+            .topbar h3 { font-size: 16.5px; }
+            .topbar-sub { display: none; }
+
+            .section { padding: 18px 16px; border-radius: var(--radius-md); }
+            .section-head { gap: 12px; margin-bottom: 18px; padding-bottom: 14px; }
+            .section-icon { width: 40px; height: 40px; border-radius: 12px; }
+            .section-icon svg { width: 20px; height: 20px; }
+            .section-head h2 { font-size: 17.5px; }
+            .section-sub { font-size: 12.5px; }
+
+            h2 { font-size: 18px; }
+
+            /* ড্যাশবোর্ড */
+            .dash-hero { gap: 10px; margin-bottom: 20px; }
+            .dash-cards { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+            .dash-card { padding: 16px 14px 18px; border-radius: var(--radius-md); }
+            .dash-card-icon { width: 34px; height: 34px; margin-bottom: 10px; }
+            .dash-card h3 { font-size: 11.5px; margin-bottom: 6px; }
+            .dash-card h2 { font-size: 22px; }
+            .quick-links-row { flex-direction: column; }
+            .quick-links-row .btn-submit { width: 100%; }
+
+            /* ফর্ম */
+            .form-container { padding: 16px; }
+            #student-form, #exam-form, #finance-form { grid-template-columns: 1fr; gap: 12px; }
+            .form-group input, .form-group select { padding: 12px; font-size: 16px; }
+            .btn-submit { width: 100%; padding: 13px 16px; }
+
+            /* টেবিল */
+            .table-container { border-radius: var(--radius-sm); }
+            th, td { padding: 10px 12px; font-size: 13px; }
+            th { font-size: 11px; }
+            .btn-delete, .btn-pay, .btn-edit { padding: 8px 10px; font-size: 12px; white-space: nowrap; }
+
+            /* হাজিরা */
+            #attendance-card { padding: 28px 20px; margin: 14px auto; max-width: 100%; }
+            .att-buttons { flex-direction: column; gap: 12px; }
+            .btn-present, .btn-absent { width: 100%; }
+            #attendance-summary { padding: 24px 20px; margin: 14px auto; max-width: 100%; }
+
+            /* পারফরম্যান্স */
+            .performance-controls { flex-direction: column; align-items: stretch; gap: 10px; padding: 14px; }
+            .performance-controls select { max-width: 100%; }
+            #point-card-view { padding: 16px; }
+            .rank-badge { width: 100%; justify-content: center; }
+            .chart-container { height: 300px; padding: 14px; }
+
+            /* আয়-ব্যয় */
+            .finance-summary { flex-direction: column; gap: 12px; }
+            .finance-card { padding: 18px; }
+        }
+
+        @media (max-width: 380px) {
+            .dash-cards { grid-template-columns: 1fr; }
         }
     </style>
 </head>
@@ -710,6 +846,7 @@
     <symbol id="icon-bank" viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V9M9 21V9M15 21V9M19 21V9"/><path d="M2 9l10-6 10 6"/></symbol>
     <symbol id="icon-plus-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 8v8M8 12h8"/></symbol>
     <symbol id="icon-trash" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></symbol>
+    <symbol id="icon-edit" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></symbol>
     <symbol id="icon-check" viewBox="0 0 24 24" stroke-width="2.8"><path d="M20 6 9 17l-5-5"/></symbol>
     <symbol id="icon-x" viewBox="0 0 24 24" stroke-width="2.8"><path d="M18 6 6 18M6 6l12 12"/></symbol>
     <symbol id="icon-card" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M2 10h20"/></symbol>
@@ -726,13 +863,15 @@
 </svg>
 
 <!-- সাইডবার মেনু -->
-<div class="sidebar">
+<div class="sidebar-overlay" id="sidebar-overlay" onclick="closeSidebar()"></div>
+<div class="sidebar" id="sidebar">
     <div class="sidebar-header">
         <div class="brand-mark"><svg class="icon-md"><use href="#icon-cap"/></svg></div>
         <div class="brand-text">
             <div class="brand-title">Edu<span>Time</span>BD</div>
             <div class="brand-sub">Coaching Management</div>
         </div>
+        <div class="sidebar-close-btn" onclick="closeSidebar()"><svg class="icon"><use href="#icon-x"/></svg></div>
     </div>
     <div class="nav-menu">
         <div class="nav-eyebrow">মেনু</div>
@@ -753,6 +892,7 @@
 <div class="main-content">
     <div class="topbar">
         <div class="topbar-left">
+            <div class="hamburger-btn" onclick="openSidebar()"><svg class="icon"><use href="#icon-list"/></svg></div>
             <span class="topbar-dot"></span>
             <div>
                 <h3 id="topbar-title">Dashboard</h3>
@@ -816,6 +956,20 @@
                     <button onclick="document.querySelectorAll('.nav-item')[5].click()" class="btn-submit btn-quick alt"><svg class="icon-sm"><use href="#icon-plus-circle"/></svg> আয়-ব্যয় এন্ট্রি</button>
                 </div>
             </div>
+            <!-- ব্যাকআপ ও রিস্টোর সেকশন -->
+<div class="quick-links-title" style="margin-top: 20px;"><svg class="icon"><use href="#icon-book"/></svg> ডেটা ব্যাকআপ ও রিস্টোর</div>
+<div class="quick-links-row">
+    <!-- ব্যাকআপ বাটন -->
+    <button onclick="backupData()" class="btn-submit" style="background: var(--grad-navy);">
+        <svg class="icon-sm"><use href="#icon-plus-circle"/></svg> ডেটা ব্যাকআপ ডাউনলোড
+    </button>
+    
+    <!-- রিস্টোর বাটন (ফাইল ইনপুট লুকানো থাকবে, লেবেল দিয়ে কাজ করানো হবে) -->
+    <label for="restore-file" class="btn-submit" style="background: var(--grad-coral); cursor: pointer; margin: 0;">
+        <svg class="icon-sm"><use href="#icon-alert"/></svg> ডেটা রিস্টোর করুন
+    </label>
+    <input type="file" id="restore-file" accept=".json" style="display: none;" onchange="restoreData(event)">
+</div>
         </div>
 
         <!-- স্টুডেন্ট সেকশন -->
@@ -854,16 +1008,18 @@
                     <div class="form-group">
                         <label for="student-batch">ব্যাচ/কোর্স:</label>
                         <select id="student-batch" required>
-                            <option value="Physics">Physics</option>
-                            <option value="Chemistry">Chemistry</option>
-                            <option value="Biology">Biology</option>
-                            <option value="Higher Mathematics">Higher Mathematics</option>
-                            <option value="General Mathematics">General Mathematics</option>
-                            <option value="English Grammar">English Grammar</option>
-                            <option value="Economics">Economics</option>
+                            <option value="Class 12">Class 12</option>
+                            <option value="Class 11">Class 11</option>
+                            <option value="Class 10">Class 10</option>
+                            <option value="Class 9">Class 9</option>
+                            <option value="Class 8">Class 8</option>
+                            <option value="Class 7">Class 7</option>
+                            <option value="Class 6">Class 6</option>
                         </select>
                     </div>
-                    <button type="submit" class="btn-submit"><svg class="icon-sm"><use href="#icon-plus-circle"/></svg>Add New Student</button>
+                    <div id="submit-btn-container" style="width: 100%;">
+                        <button type="submit" id="student-submit-btn" class="btn-submit" style="width: 100%;"><svg class="icon-sm"><use href="#icon-plus-circle"/></svg>Add New Student</button>
+                    </div>
                 </form>
             </div>
 
@@ -887,44 +1043,80 @@
             </div>
         </div>
 
-        <!-- হাজিরা সেকশন -->
-        <div id="attendance" class="section">
-            <div class="section-head">
-                <span class="section-icon icon-teal"><svg class="icon-md"><use href="#icon-calendar-check"/></svg></span>
-                <div>
-                    <h2>Daily Attendance (হাজিরা)</h2>
-                    <p class="section-sub">প্রতিদিনের উপস্থিতি রেকর্ড করুন</p>
-                </div>
-            </div>
-
-            <div id="attendance-setup">
-                <svg class="empty-illustration" viewBox="0 0 100 100" fill="none">
-                    <circle cx="50" cy="50" r="48" fill="#EAF6F3"/>
-                    <rect x="26" y="28" width="48" height="44" rx="5" fill="#fff" stroke="#1D9A87" stroke-width="2.5"/>
-                    <path d="M34 24v10M66 24v10" stroke="#1D9A87" stroke-width="3" stroke-linecap="round"/>
-                    <path d="M40 52l7 7 14-14" stroke="#E3A62F" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-                <p style="font-size: 17px; margin-bottom: 22px; color: var(--ink);">আজকের হাজিরা নেওয়া শুরু করতে নিচের বাটনে ক্লিক করুন।</p>
-                <button onclick="startAttendance()" class="btn-submit" style="font-size: 15.5px; padding: 14px 28px;"><svg class="icon-sm"><use href="#icon-calendar-check"/></svg> হাজিরা শুরু করুন</button>
-            </div>
-
-            <div id="attendance-card" style="display: none;">
-                <h3 id="att-student-name">নাম: </h3>
-                <p id="att-student-roll">রোল: </p>
-                <p id="att-student-batch">ব্যাচ: </p>
-
-                <div class="att-buttons">
-                    <button onclick="markAttendance('Present')" class="btn-present"><svg class="icon-sm"><use href="#icon-check"/></svg> উপস্থিত</button>
-                    <button onclick="markAttendance('Absent')" class="btn-absent"><svg class="icon-sm"><use href="#icon-x"/></svg> অনুপস্থিত</button>
-                </div>
-            </div>
-
-            <div id="attendance-summary" style="display: none;">
-                <h3 style="display:flex;align-items:center;justify-content:center;gap:9px;"><svg class="icon"><use href="#icon-trophy"/></svg> আজকের হাজিরার সারাংশ</h3>
-                <p id="summary-text" style="font-size: 18px; margin: 20px 0; line-height: 1.8;"></p>
-                <button onclick="resetAttendanceUI()" class="btn-submit"><svg class="icon-sm"><use href="#icon-check"/></svg> সম্পন্ন করুন</button>
-            </div>
+<!-- হাজিরা সেকশন -->
+<div id="attendance" class="section">
+    <div class="section-head">
+        <span class="section-icon icon-teal"><svg class="icon-md"><use href="#icon-calendar-check"/></svg></span>
+        <div>
+            <h2>Daily Attendance (হাজিরা)</h2>
+            <p class="section-sub">প্রতিদিনের উপস্থিতি রেকর্ড করুন ও সংশোধন করুন</p>
         </div>
+    </div>
+
+    <div id="attendance-setup">
+        <svg class="empty-illustration" viewBox="0 0 100 100" fill="none">
+            <circle cx="50" cy="50" r="48" fill="#EAF6F3"/>
+            <rect x="26" y="28" width="48" height="44" rx="5" fill="#fff" stroke="#1D9A87" stroke-width="2.5"/>
+            <path d="M34 24v10M66 24v10" stroke="#1D9A87" stroke-width="3" stroke-linecap="round"/>
+            <path d="M40 52l7 7 14-14" stroke="#E3A62F" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        
+        <!-- ব্যাচ সিলেক্ট করার ড্রপডাউন -->
+        <div class="form-group" style="max-width: 320px; margin: 0 auto 20px; text-align: left;">
+            <label for="att-batch-select" style="text-align: center; display: block; margin-bottom: 10px;">কোন ব্যাচের হাজিরা নেবেন?</label>
+            <select id="att-batch-select" style="width: 100%;">
+                <option value="All">সব ব্যাচ একসাথে</option>
+                <option value="Class 12">Class 12</option>
+                <option value="Class 11">Class 11</option>
+                <option value="Class 10">Class 10</option>
+                <option value="Class 9">Class 9</option>
+                <option value="Class 8">Class 8</option>
+                <option value="Class 7">Class 7</option>
+                <option value="Class 6">Class 6</option>
+            </select>
+        </div>
+
+        <button onclick="startAttendance()" class="btn-submit" style="font-size: 15.5px; padding: 14px 28px;"><svg class="icon-sm"><use href="#icon-calendar-check"/></svg> হাজিরা শুরু করুন</button>
+    </div>
+
+    <div id="attendance-card" style="display: none;">
+        <h3 id="att-student-name">নাম: </h3>
+        <p id="att-student-roll">রোল: </p>
+        <p id="att-student-batch">ব্যাচ: </p>
+
+        <div class="att-buttons">
+            <button onclick="markAttendance('Present')" class="btn-present"><svg class="icon-sm"><use href="#icon-check"/></svg> উপস্থিত</button>
+            <button onclick="markAttendance('Absent')" class="btn-absent"><svg class="icon-sm"><use href="#icon-x"/></svg> অনুপস্থিত</button>
+        </div>
+    </div>
+
+    <div id="attendance-summary" style="display: none;">
+        <h3 style="display:flex;align-items:center;justify-content:center;gap:9px;"><svg class="icon"><use href="#icon-trophy"/></svg> হাজিরার সারাংশ</h3>
+        <p id="summary-text" style="font-size: 18px; margin: 20px 0; line-height: 1.8;"></p>
+        <button onclick="resetAttendanceUI()" class="btn-submit"><svg class="icon-sm"><use href="#icon-check"/></svg> সম্পন্ন করুন</button>
+    </div>
+
+    <!-- আজকের হাজিরার তালিকা ও এডিট করার টেবিল -->
+    <div id="today-attendance-list" style="margin-top: 40px; border-top: 2px solid var(--border); padding-top: 20px;">
+        <h3 style="margin-bottom: 15px; font-size: 16px; color: var(--ink);">আজকের হাজিরার তালিকা (ভুল হলে এডিট করুন)</h3>
+        <div class="table-container">
+            <table id="today-att-table">
+                <thead>
+                    <tr>
+                        <th>নাম</th>
+                        <th>রোল</th>
+                        <th>ব্যাচ</th>
+                        <th>স্ট্যাটাস</th>
+                        <th>অ্যাকশন (পরিবর্তন)</th>
+                    </tr>
+                </thead>
+                <tbody id="today-att-body">
+                    <!-- আজকের হাজিরার ডাটা এখানে আসবে -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
 
         <!-- ফি/বেতন সেকশন -->
         <div id="fees" class="section">
@@ -958,129 +1150,181 @@
             </div>
         </div>
 
-        <!-- পারফরম্যান্স সেকশন (পয়েন্ট কার্ড ও র‍্যাংকিং) -->
-        <div id="performance" class="section">
-            <div class="section-head">
-                <span class="section-icon icon-violet"><svg class="icon-md"><use href="#icon-bars"/></svg></span>
-                <div>
-                    <h2>Student Performance (পয়েন্ট কার্ড ও র‍্যাংকিং)</h2>
-                    <p class="section-sub">পরীক্ষার ফলাফল যোগ করুন ও র‍্যাংকিং দেখুন</p>
+       <!-- পারফরম্যান্স সেকশন (পয়েন্ট কার্ড ও র‍্যাংকিং) -->
+<div id="performance" class="section">
+    <div class="section-head">
+        <span class="section-icon icon-violet"><svg class="icon-md"><use href="#icon-bars"/></svg></span>
+        <div>
+            <h2>Student Performance (রেজাল্ট ও র‍্যাংকিং)</h2>
+            <p class="section-sub">ব্যাচ অনুযায়ী রেজাল্ট যোগ করুন এবং পারফরম্যান্স দেখুন</p>
+        </div>
+    </div>
+
+    <!-- রেজাল্ট এন্ট্রি ফর্ম (বাল্ক এন্ট্রি) -->
+    <div class="form-container" style="background: #EEF9F6; border: 1px solid #C9EEE4;">
+        <div class="form-container-title" style="color:var(--teal-dark);"><svg class="icon-sm"><use href="#icon-plus-circle"/></svg> ব্যাচ অনুযায়ী পরীক্ষার রেজাল্ট যোগ করুন</div>
+        
+        <form id="batch-exam-form">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-bottom: 15px;">
+                <div class="form-group">
+                    <label for="exam-batch-select">ব্যাচ নির্বাচন করুন:</label>
+                    <select id="exam-batch-select" required onchange="loadBatchStudentsForExam()">
+                        <option value="">-- ব্যাচ নির্বাচন করুন --</option>
+                        <option value="Class 12">Class 12</option>
+                        <option value="Class 11">Class 11</option>
+                        <option value="Class 10">Class 10</option>
+                        <option value="Class 9">Class 9</option>
+                        <option value="Class 8">Class 8</option>
+                        <option value="Class 7">Class 7</option>
+                        <option value="Class 6">Class 6</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="exam-type">পরীক্ষার ধরণ:</label>
+                    <select id="exam-type" required>
+                        <option value="Weekly Test">Weekly Test (সাপ্তাহিক)</option>
+                        <option value="Monthly Test">Monthly Test (মাসিক)</option>
+                        <option value="Class Test">Class Test (ক্লাস টেস্ট)</option>
+                        <option value="Model Test">Model Test (মডেল টেস্ট)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="exam-topic">বিষয় ও টপিক:</label>
+                    <input type="text" id="exam-topic" placeholder="যেমন: Physics (গতিবিদ্যা)" required>
+                </div>
+                <div class="form-group">
+                    <label for="exam-full-marks">মোট নম্বর (Full Marks):</label>
+                    <input type="number" id="exam-full-marks" required>
                 </div>
             </div>
 
-            <!-- রেজাল্ট এন্ট্রি ফর্ম -->
-            <div class="form-container" style="background: #EEF9F6; border: 1px solid #C9EEE4;">
-                <div class="form-container-title" style="color:var(--teal-dark);"><svg class="icon-sm"><use href="#icon-plus-circle"/></svg> নতুন পরীক্ষার রেজাল্ট যোগ করুন</div>
-                <form id="exam-form">
-                    <div class="form-group">
-                        <label for="exam-student">শিক্ষার্থী নির্বাচন করুন:</label>
-                        <select id="exam-student" required>
-                            <!-- অপশনগুলো জাভাস্ক্রিপ্ট থেকে আসবে -->
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label for="exam-week">পরীক্ষা/সপ্তাহের নাম:</label>
-                        <input type="text" id="exam-week" placeholder="যেমন: Week 1 বা Monthly Test" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="exam-topic">বিষয় ও সিলেবাস/টপিক:</label>
-                        <input type="text" id="exam-topic" placeholder="যেমন: Physics (গতিবিদ্যা ও বল)" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="exam-full-marks">মান বণ্টন (মোট নম্বর):</label>
-                        <input type="number" id="exam-full-marks" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="exam-obtained-marks">প্রাপ্ত নম্বর:</label>
-                        <input type="number" id="exam-obtained-marks" step="0.01" required>
-                    </div>
-                    <button type="submit" class="btn-submit" style="background: var(--grad-green);"><svg class="icon-sm"><use href="#icon-plus-circle"/></svg> রেজাল্ট সেভ করুন</button>
-                </form>
-            </div>
-
-            <!-- পয়েন্ট কার্ড দেখার কন্ট্রোল -->
-            <div class="performance-controls">
-                <label for="perf-student-select"><svg class="icon"><use href="#icon-award"/></svg> পয়েন্ট কার্ড দেখুন:</label>
-                <select id="perf-student-select" onchange="loadPointCard()">
-                    <option value="">-- শিক্ষার্থী নির্বাচন করুন --</option>
-                </select>
-            </div>
-
-            <!-- পয়েন্ট কার্ড (রিপোর্ট) ভিউ -->
-            <div id="point-card-view" style="display: none; background: var(--surface); padding: 26px; border-radius: var(--radius-lg); box-shadow: var(--shadow-md); border: 1px solid var(--border);">
-                <div style="text-align: center; border-bottom: 2px solid var(--border); padding-bottom: 22px; margin-bottom: 22px;">
-                    <h3 style="color: var(--ink); font-size: 25px; margin-bottom: 6px; font-family: 'Sora', sans-serif;" id="pc-name">নাম: </h3>
-                    <p style="font-size: 15px; color: var(--ink-soft);" id="pc-details">ব্যাচ: | রোল: </p>
-
-                    <!-- র‍্যাংকিং ব্যাজ -->
-                    <div style="display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; margin-top: 20px;">
-                        <div class="rank-badge" style="background: var(--grad-purple);">
-                            <svg class="icon"><use href="#icon-award"/></svg>
-                            ব্যাচ র‍্যাংক: <span class="rank-value" id="pc-batch-rank">0</span>
-                        </div>
-                        <div class="rank-badge" style="background: var(--grad-gold); color: var(--navy-950);">
-                            <svg class="icon"><use href="#icon-trophy"/></svg>
-                            ওভারঅল র‍্যাংক: <span class="rank-value" id="pc-overall-rank">0</span>
-                        </div>
-                        <div class="rank-badge" style="background: var(--grad-blue);">
-                            <svg class="icon"><use href="#icon-percent"/></svg>
-                            গড় পারফরম্যান্স: <span class="rank-value" id="pc-avg-marks">0</span>%
-                        </div>
-                    </div>
-                </div>
-
-                <h4 style="margin-bottom: 12px; color: var(--ink); display:flex; align-items:center; gap:8px;"><svg class="icon-sm"><use href="#icon-list"/></svg> বিস্তারিত পরীক্ষার ফলাফল:</h4>
-                <div class="table-container">
-                    <table id="exam-table">
+            <!-- স্টুডেন্টদের মার্ক বসানোর লিস্ট (ব্যাচ সিলেক্ট করলে আসবে) -->
+            <div id="batch-marks-container" style="display: none; margin-top: 20px;">
+                <label style="font-size: 13px; color: var(--ink); font-weight: 600; margin-bottom: 8px; display: block;">শিক্ষার্থীদের প্রাপ্ত নম্বর দিন (কেউ অনুপস্থিত থাকলে ফাঁকা রাখুন):</label>
+                <div class="table-container" style="max-height: 400px; overflow-y: auto;">
+                    <table style="width: 100%;">
                         <thead>
                             <tr>
-                                <th>পরীক্ষা/সপ্তাহ</th>
-                                <th>বিষয় ও টপিক</th>
-                                <th>মোট নম্বর</th>
-                                <th>প্রাপ্ত নম্বর</th>
-                                <th>শতকরা হার (%)</th>
+                                <th>রোল</th>
+                                <th>নাম</th>
+                                <th style="width: 150px;">প্রাপ্ত নম্বর</th>
                             </tr>
                         </thead>
-                        <tbody id="exam-list">
-                            <!-- রেজাল্ট ডাটা এখানে আসবে -->
+                        <tbody id="batch-marks-list">
+                            <!-- স্টুডেন্ট লিস্ট এখানে আসবে -->
                         </tbody>
                     </table>
                 </div>
+                <button type="submit" class="btn-submit" style="background: var(--grad-green); margin-top: 15px; width: 100%;"><svg class="icon-sm"><use href="#icon-plus-circle"/></svg> রেজাল্ট সেভ করুন</button>
+            </div>
+        </form>
+    </div>
 
-                <!-- সহজবোধ্য গ্রাফ -->
-                <h4 style="margin-top: 32px; margin-bottom: 12px; color: var(--ink); text-align: center; display:flex; align-items:center; justify-content:center; gap:8px;"><svg class="icon-sm"><use href="#icon-bars"/></svg> পারফরম্যান্স গ্রাফ (শতকরা হার)</h4>
-                <div class="chart-container">
-                    <canvas id="performanceChart"></canvas>
+    <!-- পয়েন্ট কার্ড দেখার কন্ট্রোল -->
+    <div class="performance-controls">
+        <label for="perf-student-select"><svg class="icon"><use href="#icon-award"/></svg> পয়েন্ট কার্ড দেখুন:</label>
+        <select id="perf-student-select" onchange="loadPointCard()">
+            <option value="">-- শিক্ষার্থী নির্বাচন করুন --</option>
+        </select>
+    </div>
+
+    <!-- পয়েন্ট কার্ড (রিপোর্ট) ভিউ -->
+    <div id="point-card-view" style="display: none; background: var(--surface); padding: 26px; border-radius: var(--radius-lg); box-shadow: var(--shadow-md); border: 1px solid var(--border);">
+        <div style="text-align: center; border-bottom: 2px solid var(--border); padding-bottom: 22px; margin-bottom: 22px;">
+            <h3 style="color: var(--ink); font-size: 25px; margin-bottom: 6px; font-family: 'Sora', sans-serif;" id="pc-name">নাম: </h3>
+            <p style="font-size: 15px; color: var(--ink-soft);" id="pc-details">ব্যাচ: | রোল: </p>
+
+            <!-- র‍্যাংকিং ব্যাজ (ওভারঅল র‍্যাংক বাদ দেওয়া হয়েছে) -->
+            <div style="display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; margin-top: 20px;">
+                <div class="rank-badge" style="background: var(--grad-purple);">
+                    <svg class="icon"><use href="#icon-award"/></svg>
+                    ব্যাচ র‍্যাংক: <span class="rank-value" id="pc-batch-rank">0</span>
+                </div>
+                <div class="rank-badge" style="background: var(--grad-blue);">
+                    <svg class="icon"><use href="#icon-percent"/></svg>
+                    গড় পারফরম্যান্স: <span class="rank-value" id="pc-avg-marks">0</span>%
                 </div>
             </div>
         </div>
 
-        <!-- আয়-ব্যয় (Accounts) সেকশন -->
+        <h4 style="margin-bottom: 12px; color: var(--ink); display:flex; align-items:center; gap:8px;"><svg class="icon-sm"><use href="#icon-list"/></svg> বিস্তারিত পরীক্ষার ফলাফল:</h4>
+        <div class="table-container">
+            <table id="exam-table">
+                <thead>
+                    <tr>
+                        <th>পরীক্ষা</th>
+                        <th>বিষয় ও টপিক</th>
+                        <th>মোট নম্বর</th>
+                        <th>প্রাপ্ত নম্বর</th>
+                        <th>শতাংশ (%)</th>
+                        <th>অ্যাকশন</th>
+                    </tr>
+                </thead>
+                <tbody id="exam-list">
+                    <!-- রেজাল্ট ডাটা এখানে আসবে -->
+                </tbody>
+            </table>
+        </div>
+
+        <!-- পারফরম্যান্স গ্রাফ -->
+        <h4 style="margin-top: 32px; margin-bottom: 12px; color: var(--ink); text-align: center; display:flex; align-items:center; justify-content:center; gap:8px;"><svg class="icon-sm"><use href="#icon-bars"/></svg> পারফরম্যান্স গ্রাফ (শতকরা হার)</h4>
+        <div class="chart-container">
+            <canvas id="performanceChart"></canvas>
+        </div>
+    </div>
+</div>
+
+       <!-- আয়-ব্যয় (Accounts) সেকশন -->
         <div id="finance" class="section">
             <div class="section-head">
                 <span class="section-icon icon-navy"><svg class="icon-md"><use href="#icon-bank"/></svg></span>
                 <div>
                     <h2>কোচিং সেন্টারের আয়-ব্যয় (Accounts)</h2>
-                    <p class="section-sub">আয়, ব্যয় ও ব্যালেন্স ট্র্যাক করুন</p>
+                    <p class="section-sub">মাসিক ও বাৎসরিক আয়, ব্যয় ও ব্যালেন্স ট্র্যাক করুন</p>
                 </div>
             </div>
 
-            <!-- সামারি কার্ড -->
-            <div class="finance-summary">
+            <!-- চলতি মাসের সামারি কার্ড -->
+            <div style="margin-bottom: 12px; font-weight: 700; color: var(--navy-800); display: flex; align-items: center; gap: 8px;">
+                <svg class="icon-sm"><use href="#icon-calendar-check"/></svg> চলতি মাসের হিসাব
+            </div>
+            <div class="finance-summary" style="margin-bottom: 28px;">
                 <div class="finance-card income">
                     <div class="finance-card-icon"><svg class="icon-md"><use href="#icon-arrow-up-right"/></svg></div>
-                    <h4>মোট আয়</h4>
-                    <h2 id="total-income">0 ৳</h2>
+                    <h4>মাসের আয়</h4>
+                    <h2 id="monthly-total-income">0 ৳</h2>
                 </div>
                 <div class="finance-card expense">
                     <div class="finance-card-icon"><svg class="icon-md"><use href="#icon-arrow-down-right"/></svg></div>
-                    <h4>মোট ব্যয়</h4>
-                    <h2 id="total-expense">0 ৳</h2>
+                    <h4>মাসের ব্যয়</h4>
+                    <h2 id="monthly-total-expense">0 ৳</h2>
                 </div>
                 <div class="finance-card balance">
                     <div class="finance-card-icon"><svg class="icon-md"><use href="#icon-wallet"/></svg></div>
-                    <h4>বর্তমান ব্যালেন্স</h4>
-                    <h2 id="net-balance">0 ৳</h2>
+                    <h4>মাসের ব্যালেন্স</h4>
+                    <h2 id="monthly-net-balance">0 ৳</h2>
+                </div>
+            </div>
+
+            <!-- চলতি বছরের সামারি কার্ড -->
+            <div style="margin-bottom: 12px; font-weight: 700; color: var(--navy-800); display: flex; align-items: center; gap: 8px;">
+                <svg class="icon-sm"><use href="#icon-calendar-check"/></svg> চলতি বছরের হিসাব
+            </div>
+            <div class="finance-summary" style="margin-bottom: 32px;">
+                <div class="finance-card" style="background: var(--grad-blue);">
+                    <div class="finance-card-icon"><svg class="icon-md"><use href="#icon-arrow-up-right"/></svg></div>
+                    <h4>বছরের আয়</h4>
+                    <h2 id="yearly-total-income">0 ৳</h2>
+                </div>
+                <div class="finance-card" style="background: var(--grad-coral);">
+                    <div class="finance-card-icon"><svg class="icon-md"><use href="#icon-arrow-down-right"/></svg></div>
+                    <h4>বছরের ব্যয়</h4>
+                    <h2 id="yearly-total-expense">0 ৳</h2>
+                </div>
+                <div class="finance-card" style="background: var(--grad-purple);">
+                    <div class="finance-card-icon"><svg class="icon-md"><use href="#icon-wallet"/></svg></div>
+                    <h4>বছরের ব্যালেন্স</h4>
+                    <h2 id="yearly-net-balance">0 ৳</h2>
                 </div>
             </div>
 
@@ -1150,9 +1394,27 @@
 
         // এই লাইনটি যুক্ত করা হলো যাতে মেনু পরিবর্তন করলে ড্যাশবোর্ড আপডেট হয়
         updateDashboard();
+
+        // মোবাইলে মেনু সিলেক্ট করার পর ড্রয়ার বন্ধ করা হবে
+        closeSidebar();
+
+        // সেকশন বদলালে কন্টেন্ট এরিয়া উপর থেকে দেখানো
+        const contentArea = document.querySelector('.content-area');
+        if (contentArea) contentArea.scrollTop = 0;
+    }
+
+    // মোবাইল সাইডবার ড্রয়ার খোলা/বন্ধ করার লজিক
+    function openSidebar() {
+        document.getElementById('sidebar').classList.add('open');
+        document.getElementById('sidebar-overlay').classList.add('show');
+    }
+    function closeSidebar() {
+        document.getElementById('sidebar').classList.remove('open');
+        document.getElementById('sidebar-overlay').classList.remove('show');
     }
     // ডাটাবেজ
     let students = JSON.parse(localStorage.getItem('eduTimeStudents')) || [];
+    let editIndex = -1; // এডিট মোড ট্র্যাক করার জন্য
 
     document.getElementById('student-form').addEventListener('submit', function(e) {
         e.preventDefault();
@@ -1164,14 +1426,30 @@
         const monthlyFee = parseFloat(document.getElementById('monthly-fee').value);
         const batch = document.getElementById('student-batch').value;
 
-        // নতুন মডেলে totalPaid যুক্ত করা হলো
-        const newStudent = {
-            id: Date.now(),
-            name, roll, phone, date, batch, monthlyFee,
-            totalPaid: 0, paymentHistory: []
-        };
+        if (editIndex === -1) {
+            // নতুন স্টুডেন্ট যোগ করা
+            const newStudent = {
+                id: Date.now(),
+                name, roll, phone, date, batch, monthlyFee,
+                totalPaid: 0, paymentHistory: []
+            };
+            students.push(newStudent);
+        } else {
+            // বর্তমান স্টুডেন্টের তথ্য আপডেট করা
+            students[editIndex].name = name;
+            students[editIndex].roll = roll;
+            students[editIndex].phone = phone;
+            students[editIndex].date = date;
+            students[editIndex].monthlyFee = monthlyFee;
+            students[editIndex].batch = batch;
 
-        students.push(newStudent);
+            editIndex = -1; // এডিট মোড রিসেট করা
+            document.getElementById('student-submit-btn').innerHTML = `<svg class="icon-sm"><use href="#icon-plus-circle"/></svg>Add New Student`;
+
+            const cancelBtn = document.getElementById('cancel-edit-btn');
+            if (cancelBtn) cancelBtn.remove();
+        }
+
         localStorage.setItem('eduTimeStudents', JSON.stringify(students));
 
         this.reset();
@@ -1180,24 +1458,75 @@
         updatePerformanceDropdown();
     });
 
-    function renderStudents() {
-        const tbody = document.getElementById('students-list');
-        tbody.innerHTML = '';
+ function renderStudents() {
+    const tbody = document.getElementById('students-list');
+    tbody.innerHTML = '';
 
-        students.forEach((student, index) => {
-            const feeText = student.monthlyFee ? `${student.monthlyFee} ৳` : '-';
-            const tr = document.createElement('tr');
-            tr.innerHTML = `
-                <td>${student.name}</td>
-                <td>${student.roll}</td>
-                <td>${student.phone}</td>
-                <td>${student.date}</td>
-                <td>${feeText}</td>
-                <td>${student.batch}</td>
-                <td><button onclick="deleteStudent(${index})" class="btn-delete"><svg class="icon-sm"><use href="#icon-trash"/></svg>মুছুন</button></td>
-            `;
-            tbody.appendChild(tr);
-        });
+    students.forEach((student, index) => {
+        const feeText = student.monthlyFee ? `${student.monthlyFee} ৳` : '-';
+        const tr = document.createElement('tr');
+        
+        // অ্যাকশন কলামে এডিট এবং ডিলিট বাটন যুক্ত করা হয়েছে
+        tr.innerHTML = `
+            <td>${student.name}</td>
+            <td>${student.roll}</td>
+            <td>${student.phone}</td>
+            <td>${student.date}</td>
+            <td>${feeText}</td>
+            <td>${student.batch}</td>
+            <td>
+                <button onclick="editStudent(${index})" class="btn-edit" style="margin-right:5px;">
+                    <svg class="icon-sm"><use href="#icon-edit"/></svg>এডিট
+                </button>
+                <button onclick="deleteStudent(${index})" class="btn-delete">
+                    <svg class="icon-sm"><use href="#icon-trash"/></svg>মুছুন
+                </button>
+            </td>
+        `;
+        tbody.appendChild(tr);
+    });
+}
+
+    function editStudent(index) {
+        editIndex = index;
+        const student = students[index];
+
+        // ফর্মের ইনপুট ফিল্ডগুলোতে ডাটা সেট করা
+        document.getElementById('student-name').value = student.name;
+        document.getElementById('student-roll').value = student.roll;
+        document.getElementById('student-phone').value = student.phone;
+        document.getElementById('admission-date').value = student.date;
+        document.getElementById('monthly-fee').value = student.monthlyFee;
+        document.getElementById('student-batch').value = student.batch;
+
+        // বাটন টেক্সট পরিবর্তন করা
+        document.getElementById('student-submit-btn').innerHTML = `<svg class="icon-sm"><use href="#icon-check"/></svg>Update Information`;
+
+        // যদি আগে থেকে ক্যান্সেল বাটন না থাকে, তবে একটি যোগ করা
+        if (!document.getElementById('cancel-edit-btn')) {
+            const cancelBtn = document.createElement('button');
+            cancelBtn.id = 'cancel-edit-btn';
+            cancelBtn.type = 'button';
+            cancelBtn.className = 'btn-delete';
+            cancelBtn.style.marginTop = '10px';
+            cancelBtn.style.width = '100%';
+            cancelBtn.innerHTML = `<svg class="icon-sm"><use href="#icon-x"/></svg>এডিট বাতিল করুন`;
+            cancelBtn.onclick = function() {
+                editIndex = -1;
+                document.getElementById('student-form').reset();
+                document.getElementById('student-submit-btn').innerHTML = `<svg class="icon-sm"><use href="#icon-plus-circle"/></svg>Add New Student`;
+                this.remove();
+            };
+            document.getElementById('submit-btn-container').appendChild(cancelBtn);
+        }
+
+        // স্ক্রল করে উপরে ফর্মের কাছে নিয়ে যাওয়া
+        const contentArea = document.querySelector('.content-area');
+        if (contentArea) {
+            contentArea.scrollTo({ top: 0, behavior: 'smooth' });
+        } else {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
     }
 
     function deleteStudent(index) {
@@ -1211,75 +1540,162 @@
     }
 
     window.onload = function() {
-        renderStudents();
-        renderFees();
-        updatePerformanceDropdown();
-        renderFinances();
-        updateDashboard(); // নতুন যোগ করা হলো
-    };
+    renderStudents();
+    renderFees();
+    updatePerformanceDropdown();
+    renderFinances();
+    updateDashboard(); 
+    renderTodayAttendance(); // এটি নতুন যুক্ত হলো
+};
 
-    // হাজিরা লজিক
-    let currentStudentIndex = 0;
-    let todayAttendance = [];
-    let dateToday = new Date().toLocaleDateString('en-CA');
+// হাজিরা লজিক
+let currentStudentIndex = 0;
+let todayAttendance = [];
+let attendanceStudents = []; // ব্যাচ অনুযায়ী ফিল্টার করা স্টুডেন্ট লিস্ট
+let dateToday = new Date().toLocaleDateString('en-CA');
 
-    function startAttendance() {
-        if (students.length === 0) {
-            alert("তালিকায় কোনো স্টুডেন্ট নেই!");
-            return;
-        }
-        currentStudentIndex = 0;
-        todayAttendance = [];
-
-        document.getElementById('attendance-setup').style.display = 'none';
-        document.getElementById('attendance-summary').style.display = 'none';
-        document.getElementById('attendance-card').style.display = 'block';
-        showNextStudentForAttendance();
+function startAttendance() {
+    if (students.length === 0) {
+        alert("তালিকায় কোনো স্টুডেন্ট নেই!");
+        return;
     }
 
-    function showNextStudentForAttendance() {
-        if (currentStudentIndex < students.length) {
-            const student = students[currentStudentIndex];
-            document.getElementById('att-student-name').innerText = `নাম: ${student.name}`;
-            document.getElementById('att-student-roll').innerText = `রোল: ${student.roll}`;
-            document.getElementById('att-student-batch').innerText = `ব্যাচ: ${student.batch}`;
+    const selectedBatch = document.getElementById('att-batch-select').value;
+    
+    // ব্যাচ অনুযায়ী স্টুডেন্ট ফিল্টার করা
+    if (selectedBatch === 'All') {
+        attendanceStudents = [...students];
+    } else {
+        attendanceStudents = students.filter(s => s.batch === selectedBatch);
+    }
+
+    if (attendanceStudents.length === 0) {
+        alert("এই ব্যাচে কোনো শিক্ষার্থী নেই!");
+        return;
+    }
+
+    currentStudentIndex = 0;
+    todayAttendance = [];
+
+    document.getElementById('attendance-setup').style.display = 'none';
+    document.getElementById('attendance-summary').style.display = 'none';
+    document.getElementById('today-attendance-list').style.display = 'none';
+    document.getElementById('attendance-card').style.display = 'block';
+    
+    showNextStudentForAttendance();
+}
+
+function showNextStudentForAttendance() {
+    if (currentStudentIndex < attendanceStudents.length) {
+        const student = attendanceStudents[currentStudentIndex];
+        document.getElementById('att-student-name').innerText = `নাম: ${student.name}`;
+        document.getElementById('att-student-roll').innerText = `রোল: ${student.roll}`;
+        document.getElementById('att-student-batch').innerText = `ব্যাচ: ${student.batch}`;
+    } else {
+        finishAttendance();
+    }
+}
+
+function markAttendance(status) {
+    const student = attendanceStudents[currentStudentIndex];
+    todayAttendance.push({
+        id: student.id, name: student.name, roll: student.roll,
+        batch: student.batch, status: status, date: dateToday
+    });
+    currentStudentIndex++;
+    showNextStudentForAttendance();
+}
+
+function finishAttendance() {
+    document.getElementById('attendance-card').style.display = 'none';
+    document.getElementById('attendance-summary').style.display = 'block';
+
+    let presentCount = todayAttendance.filter(a => a.status === 'Present').length;
+    let absentCount = todayAttendance.filter(a => a.status === 'Absent').length;
+
+    document.getElementById('summary-text').innerHTML = `
+        মোট স্টুডেন্ট (এই ব্যাচে): <strong>${attendanceStudents.length}</strong> জন <br>
+        উপস্থিত: <strong style="color: var(--teal);">${presentCount}</strong> জন <br>
+        অনুপস্থিত: <strong style="color: var(--coral);">${absentCount}</strong> জন
+    `;
+
+    let allAttendance = JSON.parse(localStorage.getItem('eduTimeAttendance')) || [];
+    
+    // ডুপ্লিকেট এড়াতে আগের ডাটা আপডেট করা অথবা নতুন ডাটা পুশ করা
+    todayAttendance.forEach(newAtt => {
+        let existingIndex = allAttendance.findIndex(a => a.id === newAtt.id && a.date === newAtt.date);
+        if(existingIndex >= 0) {
+            allAttendance[existingIndex] = newAtt; // আগের ডাটা ওভাররাইট
         } else {
-            finishAttendance();
+            allAttendance.push(newAtt);
         }
+    });
+
+    localStorage.setItem('eduTimeAttendance', JSON.stringify(allAttendance));
+    renderTodayAttendance(); // টেবিল আপডেট করা
+    updateDashboard(); // ড্যাশবোর্ড আপডেট করা
+}
+
+function resetAttendanceUI() {
+    document.getElementById('attendance-summary').style.display = 'none';
+    document.getElementById('attendance-setup').style.display = 'block';
+    renderTodayAttendance();
+}
+
+// আজকের হাজিরার তালিকা দেখানো এবং এডিট করার ফাংশন
+function renderTodayAttendance() {
+    document.getElementById('today-attendance-list').style.display = 'block';
+    let allAttendance = JSON.parse(localStorage.getItem('eduTimeAttendance')) || [];
+    
+    // শুধু আজকের তারিখের হাজিরাগুলো বের করা
+    let todaysAtt = allAttendance.filter(a => a.date === dateToday);
+    
+    const tbody = document.getElementById('today-att-body');
+    tbody.innerHTML = '';
+    
+    if(todaysAtt.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;">আজকের কোনো হাজিরা রেকর্ড নেই</td></tr>`;
+        return;
     }
 
-    function markAttendance(status) {
-        const student = students[currentStudentIndex];
-        todayAttendance.push({
-            id: student.id, name: student.name, roll: student.roll,
-            batch: student.batch, status: status, date: dateToday
-        });
-        currentStudentIndex++;
-        showNextStudentForAttendance();
-    }
+    todaysAtt.forEach((att) => {
+        const statusBadge = att.status === 'Present' 
+            ? `<span class="status-badge status-paid"><svg class="icon-sm"><use href="#icon-check"/></svg> Present</span>` 
+            : `<span class="status-badge status-due"><svg class="icon-sm"><use href="#icon-x"/></svg> Absent</span>`;
+            
+        const toggleAction = att.status === 'Present' ? 'Absent' : 'Present';
+        const btnClass = att.status === 'Present' ? 'btn-delete' : 'btn-submit';
+        const btnText = att.status === 'Present' ? 'Absent করুন' : 'Present করুন';
+        
+        // অরিজিনাল ইনডেক্স খুঁজে বের করা
+        const realIndex = allAttendance.findIndex(a => a.id === att.id && a.date === att.date);
 
-    function finishAttendance() {
-        document.getElementById('attendance-card').style.display = 'none';
-        document.getElementById('attendance-summary').style.display = 'block';
-
-        let presentCount = todayAttendance.filter(a => a.status === 'Present').length;
-        let absentCount = todayAttendance.filter(a => a.status === 'Absent').length;
-
-        document.getElementById('summary-text').innerHTML = `
-            মোট স্টুডেন্ট: <strong>${students.length}</strong> জন <br>
-            উপস্থিত: <strong style="color: var(--teal);">${presentCount}</strong> জন <br>
-            অনুপস্থিত: <strong style="color: var(--coral);">${absentCount}</strong> জন
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+            <td>${att.name}</td>
+            <td>${att.roll}</td>
+            <td>${att.batch}</td>
+            <td>${statusBadge}</td>
+            <td>
+                <button onclick="toggleAttendanceStatus(${realIndex}, '${toggleAction}')" class="${btnClass}" style="padding: 6px 12px; font-size: 12px; background: ${att.status === 'Present' ? '' : 'var(--grad-green)'};">
+                    <svg class="icon-sm"><use href="#icon-edit"/></svg> ${btnText}
+                </button>
+            </td>
         `;
+        tbody.appendChild(tr);
+    });
+}
 
-        let allAttendance = JSON.parse(localStorage.getItem('eduTimeAttendance')) || [];
-        allAttendance.push(...todayAttendance);
+// স্ট্যাটাস পরিবর্তন (Present <-> Absent) করার ফাংশন
+function toggleAttendanceStatus(index, newStatus) {
+    let allAttendance = JSON.parse(localStorage.getItem('eduTimeAttendance')) || [];
+    if(allAttendance[index]) {
+        allAttendance[index].status = newStatus;
         localStorage.setItem('eduTimeAttendance', JSON.stringify(allAttendance));
+        renderTodayAttendance(); // টেবিল রিফ্রেশ
+        updateDashboard(); // ড্যাশবোর্ড রিফ্রেশ
     }
-
-    function resetAttendanceUI() {
-        document.getElementById('attendance-summary').style.display = 'none';
-        document.getElementById('attendance-setup').style.display = 'block';
-    }
+}
 
     // এক্সেলের লজিক অনুযায়ী সময় নির্ণয় (মাস এবং দিন)
     function calculateTimePassed(admissionDate, currentDate) {
@@ -1378,55 +1794,106 @@
     // পারফরম্যান্স, পয়েন্ট কার্ড এবং গ্রাফের লজিক
     // ==========================================
 
-    // রেজাল্ট এন্ট্রি ফর্ম সাবমিট
-    document.getElementById('exam-form').addEventListener('submit', function(e) {
-        e.preventDefault();
+    // ব্যাচ সিলেক্ট করলে স্টুডেন্ট লিস্ট আনা
+    function loadBatchStudentsForExam() {
+        const batch = document.getElementById('exam-batch-select').value;
+        const container = document.getElementById('batch-marks-container');
+        const tbody = document.getElementById('batch-marks-list');
 
-        const studentIndex = document.getElementById('exam-student').value;
-        const week = document.getElementById('exam-week').value;
-        const topic = document.getElementById('exam-topic').value;
-        const fullMarks = parseFloat(document.getElementById('exam-full-marks').value);
-        const obtainedMarks = parseFloat(document.getElementById('exam-obtained-marks').value);
+        tbody.innerHTML = '';
 
-        // শতকরা হিসাব
-        const percentage = ((obtainedMarks / fullMarks) * 100).toFixed(2);
-
-        let student = students[studentIndex];
-        if (!student.exams) {
-            student.exams = []; // যদি আগে পরীক্ষা না থাকে, তবে নতুন অ্যারে তৈরি
+        if (!batch) {
+            container.style.display = 'none';
+            return;
         }
 
-        // রেজাল্ট পুশ করা
-        student.exams.push({ week, topic, fullMarks, obtainedMarks, percentage });
+        // ঐ ব্যাচের স্টুডেন্টদের ফিল্টার করা এবং রোল অনুযায়ী সাজানো
+        const batchStudents = students.filter(s => s.batch === batch);
+        
+        if (batchStudents.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="3" style="text-align:center; color:var(--coral);">এই ব্যাচে কোনো শিক্ষার্থী নেই।</td></tr>';
+        } else {
+            batchStudents.sort((a, b) => parseInt(a.roll) - parseInt(b.roll)); // রোল অনুযায়ী সাজানো
 
-        localStorage.setItem('eduTimeStudents', JSON.stringify(students));
-        this.reset();
-        alert('পরীক্ষার রেজাল্ট সফলভাবে পয়েন্ট কার্ডে যুক্ত হয়েছে!');
+            batchStudents.forEach(student => {
+                const originalIndex = students.findIndex(s => s.id === student.id);
+                
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${student.roll}</td>
+                    <td>${student.name}</td>
+                    <td>
+                        <input type="number" step="0.01" class="mark-input" data-student-index="${originalIndex}" placeholder="নম্বর দিন" style="width: 100%; padding: 8px; border: 1.5px solid var(--border); border-radius: 4px; font-size: 15px;">
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+        
+        container.style.display = 'block';
+    }
 
-        // যদি ঐ শিক্ষার্থীর পয়েন্ট কার্ড খোলা থাকে, তবে তা সাথে সাথে আপডেট করা
-        if(document.getElementById('perf-student-select').value === studentIndex) {
-            loadPointCard();
+    // সবার রেজাল্ট একসাথে সেভ করা
+    document.getElementById('batch-exam-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        const type = document.getElementById('exam-type').value;
+        const topic = document.getElementById('exam-topic').value;
+        const fullMarks = parseFloat(document.getElementById('exam-full-marks').value);
+        
+        const markInputs = document.querySelectorAll('.mark-input');
+        let savedCount = 0;
+
+        markInputs.forEach(input => {
+            const val = input.value;
+            if (val !== "") {
+                const obtainedMarks = parseFloat(val);
+                const originalIndex = input.getAttribute('data-student-index');
+                const percentage = ((obtainedMarks / fullMarks) * 100).toFixed(2);
+
+                if (!students[originalIndex].exams) {
+                    students[originalIndex].exams = [];
+                }
+
+                students[originalIndex].exams.push({ 
+                    week: type, // "Weekly Test", "Monthly Test" ইত্যাদি
+                    topic: topic, 
+                    fullMarks: fullMarks, 
+                    obtainedMarks: obtainedMarks, 
+                    percentage: percentage 
+                });
+                savedCount++;
+            }
+        });
+
+        if (savedCount > 0) {
+            localStorage.setItem('eduTimeStudents', JSON.stringify(students));
+            alert(`${savedCount} জন শিক্ষার্থীর রেজাল্ট সফলভাবে সেভ হয়েছে!`);
+            
+            this.reset();
+            document.getElementById('batch-marks-container').style.display = 'none';
+            
+            updateDashboard();
+            if(document.getElementById('perf-student-select').value !== "") {
+                loadPointCard();
+            }
+        } else {
+            alert('কাউকে কোনো নম্বর দেওয়া হয়নি!');
         }
     });
 
-    // ড্রপডাউন মেনুগুলো আপডেট করা (এন্ট্রি ফর্ম এবং পয়েন্ট কার্ড দেখার জন্য)
+    // ড্রপডাউন মেনু আপডেট (শুধু পয়েন্ট কার্ড দেখার জন্য)
     function updatePerformanceDropdown() {
-        const examSelect = document.getElementById('exam-student');
         const viewSelect = document.getElementById('perf-student-select');
-
-        examSelect.innerHTML = '<option value="">-- শিক্ষার্থী নির্বাচন করুন --</option>';
         viewSelect.innerHTML = '<option value="">-- শিক্ষার্থী নির্বাচন করুন --</option>';
 
         students.forEach((student, index) => {
-            const optionHTML = `<option value="${index}">${student.name} (রোল: ${student.roll}, ব্যাচ: ${student.batch})</option>`;
-            examSelect.innerHTML += optionHTML;
-            viewSelect.innerHTML += optionHTML;
+            viewSelect.innerHTML += `<option value="${index}">${student.name} (রোল: ${student.roll}, ব্যাচ: ${student.batch})</option>`;
         });
     }
 
-    // র‍্যাংকিং হিসাব করার লজিক
+    // শুধুমাত্র ব্যাচ র‍্যাংকিং হিসাব করা (ওভারঅল র‍্যাংকিং বাদ)
     function calculateRanks(studentIndex) {
-        // সবার গড় মার্কস বের করা
         let allStats = students.map((s, idx) => {
             let avg = 0;
             if (s.exams && s.exams.length > 0) {
@@ -1436,31 +1903,24 @@
             return { index: idx, batch: s.batch, avg: avg };
         });
 
-        // ওভারঅল র‍্যাংকিং (সব ব্যাচ মিলিয়ে)
-        let overallSorted = [...allStats].sort((a, b) => b.avg - a.avg);
-        let overallRank = overallSorted.findIndex(s => s.index == studentIndex) + 1;
-
-        // নির্দিষ্ট ব্যাচের র‍্যাংকিং
         let targetBatch = students[studentIndex].batch;
         let batchSorted = allStats.filter(s => s.batch === targetBatch).sort((a, b) => b.avg - a.avg);
         let batchRank = batchSorted.findIndex(s => s.index == studentIndex) + 1;
 
         let myAvg = allStats.find(s => s.index == studentIndex).avg.toFixed(2);
 
-        // যদি কেউ কোনো পরীক্ষাই না দেয়, তবে র‍্যাংক 0 দেখাবে
         if (myAvg == 0.00) {
-            return { overallRank: '-', batchRank: '-', avg: '0.00' };
+            return { batchRank: '-', avg: '0.00' };
         }
 
-        return { overallRank, batchRank, avg: myAvg };
+        return { batchRank, avg: myAvg };
     }
 
     let performanceChart = null;
 
     // পয়েন্ট কার্ড ও গ্রাফ লোড করা
     function loadPointCard() {
-        const select = document.getElementById('perf-student-select');
-        const studentIndex = select.value;
+        const studentIndex = document.getElementById('perf-student-select').value;
         const viewDiv = document.getElementById('point-card-view');
 
         if (studentIndex === "") {
@@ -1471,18 +1931,15 @@
 
         viewDiv.style.display = 'block';
         const student = students[studentIndex];
-
-        // র‍্যাংক বের করা
         const ranks = calculateRanks(studentIndex);
 
-        // বেসিক ইনফো বসানো
+        // ইনফো বসানো
         document.getElementById('pc-name').innerText = `নাম: ${student.name}`;
         document.getElementById('pc-details').innerText = `ব্যাচ: ${student.batch} | রোল: ${student.roll}`;
         document.getElementById('pc-batch-rank').innerText = ranks.batchRank;
-        document.getElementById('pc-overall-rank').innerText = ranks.overallRank;
         document.getElementById('pc-avg-marks').innerText = ranks.avg;
 
-        // রেজাল্ট টেবিল তৈরি
+        // রেজাল্ট টেবিল
         const tbody = document.getElementById('exam-list');
         tbody.innerHTML = '';
 
@@ -1490,12 +1947,10 @@
         let dataMarks = [];
 
         if (student.exams && student.exams.length > 0) {
-            student.exams.forEach(exam => {
-                // গ্রাফের জন্য ডাটা পুশ করা
+            student.exams.forEach((exam, idx) => {
                 labels.push(exam.week);
                 dataMarks.push(parseFloat(exam.percentage));
 
-                // টেবিলে ডাটা দেখানো
                 const tr = document.createElement('tr');
                 tr.innerHTML = `
                     <td><strong>${exam.week}</strong></td>
@@ -1503,19 +1958,20 @@
                     <td>${exam.fullMarks}</td>
                     <td>${exam.obtainedMarks}</td>
                     <td><strong>${exam.percentage}%</strong></td>
+                    <td><button onclick="deleteExam(${studentIndex}, ${idx})" class="btn-delete"><svg class="icon-sm"><use href="#icon-trash"/></svg></button></td>
                 `;
                 tbody.appendChild(tr);
             });
         } else {
-            tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:var(--coral);">এখনো কোনো পরীক্ষার ফলাফল যুক্ত করা হয়নি।</td></tr>`;
+            tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:var(--coral);">এখনো কোনো পরীক্ষার ফলাফল যুক্ত করা হয়নি।</td></tr>`;
         }
 
-        // সহজ ও সুন্দর গ্রাফ তৈরি (Chart.js)
+        // গ্রাফ (Chart.js)
         const ctx = document.getElementById('performanceChart').getContext('2d');
         if (performanceChart) performanceChart.destroy();
 
         performanceChart = new Chart(ctx, {
-            type: 'bar', // বার চার্ট দেখতে ও বুঝতে বেশি সহজ
+            type: 'bar',
             data: {
                 labels: labels.length > 0 ? labels : ['No Data'],
                 datasets: [{
@@ -1524,33 +1980,17 @@
                     backgroundColor: 'rgba(124, 92, 196, 0.65)',
                     borderColor: '#5F3FA3',
                     borderWidth: 2,
-                    borderRadius: 6 // বারের মাথা একটু গোলাকার করার জন্য
+                    borderRadius: 6
                 }]
             },
             options: {
                 responsive: true,
                 maintainAspectRatio: false,
                 scales: {
-                    y: {
-                        beginAtZero: true,
-                        max: 100, // যেহেতু শতকরা হিসাব, সর্বোচ্চ ১০০ থাকবে
-                        title: {
-                            display: true,
-                            text: 'মার্কস (%)'
-                        }
-                    },
-                    x: {
-                        title: {
-                            display: true,
-                            text: 'পরীক্ষা'
-                        }
-                    }
+                    y: { beginAtZero: true, max: 100, title: { display: true, text: 'মার্কস (%)' } },
+                    x: { title: { display: true, text: 'পরীক্ষা' } }
                 },
-                plugins: {
-                    legend: {
-                        display: false // সিঙ্গেল ডাটার ক্ষেত্রে লিজেন্ডের দরকার নেই, পরিষ্কার দেখাবে
-                    }
-                }
+                plugins: { legend: { display: false } }
             }
         });
     }
@@ -1580,20 +2020,36 @@
         renderFinances();
     }
 
-    // হিসাব রেন্ডার করা
+    // হিসাব রেন্ডার করা (মাসিক এবং বাৎসরিক আলাদা হিসাব)
     function renderFinances() {
         const tbody = document.getElementById('finance-list');
         tbody.innerHTML = '';
 
-        let totalIncome = 0;
-        let totalExpense = 0;
+        // বর্তমান মাস এবং বছর বের করা
+        let currentLiveDate = new Date().toLocaleDateString('en-CA');
+        let currentMonthPrefix = currentLiveDate.substring(0, 7); // ফরম্যাট: "YYYY-MM"
+        let currentYearPrefix = currentLiveDate.substring(0, 4);  // ফরম্যাট: "YYYY"
+
+        let monthlyIncome = 0;
+        let monthlyExpense = 0;
+        let yearlyIncome = 0;
+        let yearlyExpense = 0;
 
         // তারিখ অনুযায়ী সাজানো (নতুনটা আগে)
         let sortedFinances = [...finances].sort((a, b) => new Date(b.date) - new Date(a.date));
 
-        sortedFinances.forEach((record, index) => {
-            if (record.type === 'Income') totalIncome += record.amount;
-            if (record.type === 'Expense') totalExpense += record.amount;
+        sortedFinances.forEach((record) => {
+            // চলতি মাসের হিসাব যোগ করা
+            if (record.date.startsWith(currentMonthPrefix)) {
+                if (record.type === 'Income') monthlyIncome += record.amount;
+                if (record.type === 'Expense') monthlyExpense += record.amount;
+            }
+            
+            // চলতি বছরের হিসাব যোগ করা
+            if (record.date.startsWith(currentYearPrefix)) {
+                if (record.type === 'Income') yearlyIncome += record.amount;
+                if (record.type === 'Expense') yearlyExpense += record.amount;
+            }
 
             const typeLabel = record.type === 'Income' ? 'আয়' : 'ব্যয়';
             const typeIcon = record.type === 'Income' ? 'icon-arrow-up-right' : 'icon-arrow-down-right';
@@ -1613,10 +2069,24 @@
             tbody.appendChild(tr);
         });
 
-        // সামারি আপডেট
-        document.getElementById('total-income').innerText = totalIncome + ' ৳';
-        document.getElementById('total-expense').innerText = totalExpense + ' ৳';
-        document.getElementById('net-balance').innerText = (totalIncome - totalExpense) + ' ৳';
+        // মাসিক সামারি আপডেট করা
+        document.getElementById('monthly-total-income').innerText = monthlyIncome + ' ৳';
+        document.getElementById('monthly-total-expense').innerText = monthlyExpense + ' ৳';
+        document.getElementById('monthly-net-balance').innerText = (monthlyIncome - monthlyExpense) + ' ৳';
+
+        // বাৎসরিক সামারি আপডেট করা
+        document.getElementById('yearly-total-income').innerText = yearlyIncome + ' ৳';
+        document.getElementById('yearly-total-expense').innerText = yearlyExpense + ' ৳';
+        document.getElementById('yearly-net-balance').innerText = (yearlyIncome - yearlyExpense) + ' ৳';
+    }
+
+    function deleteExam(sIndex, eIndex) {
+        if(confirm("আপনি কি নিশ্চিত যে এই পরীক্ষার রেজাল্টটি মুছে ফেলতে চান?")) {
+            students[sIndex].exams.splice(eIndex, 1);
+            localStorage.setItem('eduTimeStudents', JSON.stringify(students));
+            loadPointCard();
+            updateDashboard();
+        }
     }
 
     function deleteFinance(index) {
@@ -1674,6 +2144,71 @@
             }
         }
     }
+
+
+    // ==========================================
+    // ডেটা ব্যাকআপ এবং রিস্টোর লজিক (এখানে বসাবেন)
+    // ==========================================
+
+    function backupData() {
+        // লোকাল স্টোরেজ থেকে সব ডেটা সংগ্রহ করা
+        const data = {
+            students: localStorage.getItem('eduTimeStudents'),
+            attendance: localStorage.getItem('eduTimeAttendance'),
+            finances: localStorage.getItem('eduTimeFinances')
+        };
+
+        // ডেটাকে JSON স্ট্রিং এ রূপান্তর করে ডাউনলোডের জন্য প্রস্তুত করা
+        const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(data));
+        
+        // একটি অস্থায়ী লিংক তৈরি করে ডাউনলোডের ট্রিগার দেওয়া
+        const downloadAnchorNode = document.createElement('a');
+        downloadAnchorNode.setAttribute("href", dataStr);
+        
+        // ফাইলের নাম আজকের তারিখ অনুযায়ী হবে
+        const fileName = "EduTimeBD_Backup_" + new Date().toLocaleDateString('en-CA') + ".json";
+        downloadAnchorNode.setAttribute("download", fileName);
+        
+        document.body.appendChild(downloadAnchorNode);
+        downloadAnchorNode.click();
+        downloadAnchorNode.remove();
+    }
+
+    function restoreData(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+
+        if(confirm("আপনি কি নিশ্চিত যে ডেটা রিস্টোর করতে চান? এটি বর্তমান সব ডেটা মুছে ফেলবে!")) {
+            const reader = new FileReader();
+            
+            reader.onload = function(e) {
+                try {
+                    // ফাইল থেকে ডেটা পড়া
+                    const parsedData = JSON.parse(e.target.result);
+                    
+                    // লোকাল স্টোরেজে ডেটা সেট করা
+                    if (parsedData.students) localStorage.setItem('eduTimeStudents', parsedData.students);
+                    if (parsedData.attendance) localStorage.setItem('eduTimeAttendance', parsedData.attendance);
+                    if (parsedData.finances) localStorage.setItem('eduTimeFinances', parsedData.finances);
+
+                    alert("ডেটা সফলভাবে রিস্টোর হয়েছে! সিস্টেমটি এখন রিলোড হবে।");
+                    
+                    // নতুন ডেটা দেখানোর জন্য পেজ রিলোড করা
+                    location.reload();
+                } catch (error) {
+                    alert("দুঃখিত, ব্যাকআপ ফাইলটি সঠিক নয়। অনুগ্রহ করে সঠিক .json ফাইল নির্বাচন করুন।");
+                }
+            };
+            
+            // ফাইলটি টেক্সট হিসেবে রিড করা
+            reader.readAsText(file);
+        }
+        
+        // ইনপুট ফিল্ড ক্লিয়ার করা যাতে একই ফাইল বারবার সিলেক্ট করা যায়
+        event.target.value = '';
+    }
+
 </script>
 </body>
 </html>
+
